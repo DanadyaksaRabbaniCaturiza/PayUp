@@ -29,8 +29,8 @@ return new class extends Migration
             $table->decimal('upah_lembur', 12, 2);
             $table->decimal('potongan_absen', 12, 2);
             $table->decimal('gaji_bersih', 12, 2);
-
             $table->date('tanggal_proses');
+            $table->enum('status', ['pending', 'dibayar'])->default('pending');
             $table->timestamps();
 
             // Satu karyawan hanya boleh digaji satu kali per periode
@@ -40,9 +40,9 @@ return new class extends Migration
             );
 
             $table->foreign('id_karyawan')
-                  ->references('id_karyawan')->on('karyawan')
-                  ->onDelete('restrict')   // riwayat gaji tetap terjaga
-                  ->onUpdate('cascade');
+                ->references('id_karyawan')->on('karyawan')
+                ->onDelete('restrict')   // riwayat gaji tetap terjaga
+                ->onUpdate('cascade');
         });
     }
 

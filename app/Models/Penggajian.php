@@ -11,13 +11,20 @@ class Penggajian extends Model
     protected $primaryKey = 'id_penggajian';
 
     protected $fillable = [
-        'id_karyawan', 'periode_bulan', 'periode_tahun',
-        'jam_lembur', 'hari_absen',
-        'gaji_pokok', 'tunjangan_jabatan', 'tunjangan_masa_kerja',
-        'upah_lembur', 'potongan_absen', 'gaji_bersih',
+        'id_karyawan',
+        'periode_bulan',
+        'periode_tahun',
+        'status',
+        'jam_lembur',
+        'hari_absen',
+        'gaji_pokok',
+        'tunjangan_jabatan',
+        'tunjangan_masa_kerja',
+        'upah_lembur',
+        'potongan_absen',
+        'gaji_bersih',
         'tanggal_proses',
     ];
-
     protected $casts = [
         'tanggal_proses' => 'date',
     ];

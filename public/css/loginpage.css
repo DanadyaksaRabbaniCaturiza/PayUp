@@ -1,0 +1,171 @@
+:root {
+    --payup-slate: #354e63;
+    --payup-slate-dark: #273b4c;
+    --payup-slate-soft: #4c677d;
+    --payup-sky: #7ec6ff;
+    --payup-muted: #bfc7ce;
+    --payup-placeholder: #7c90a0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 82% 24%, #6ea0c8 0%, #4e789b 36%, #39556d 74%, #2c4357 100%);
+    color: var(--payup-slate);
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 920px;
+    background: #ffffff;
+    border: 3px solid var(--payup-sky);
+    border-radius: 24px;
+    padding: 56px 64px 72px;
+    box-shadow:
+        0 0 0 1px rgba(126, 198, 255, 0.35),
+        0 24px 60px rgba(15, 32, 48, 0.32);
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 56px;
+}
+
+.payup-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 40px;
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    user-select: none;
+}
+
+.payup-logo .pay-text {
+    color: var(--payup-slate);
+}
+
+.payup-logo .up-badge {
+    background: var(--payup-slate);
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 1px 8px 2px 6px;
+    line-height: 1.05;
+    display: inline-block;
+}
+
+.welcome-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--payup-slate);
+    margin-bottom: 12px;
+}
+
+.welcome-subtitle {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--payup-slate-soft);
+    max-width: 290px;
+    margin: 0;
+}
+
+.welcome-subtitle strong {
+    color: var(--payup-slate);
+    font-weight: 700;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 340px;
+}
+
+.input-underline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1.5px solid #b8c4ce;
+    padding: 10px 2px;
+    transition: border-color 0.2s ease;
+}
+
+.input-underline:focus-within {
+    border-bottom-color: var(--payup-slate);
+}
+
+.input-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--payup-muted);
+    flex-shrink: 0;
+}
+
+.input-underline input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--payup-slate);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.input-underline input::placeholder {
+    color: var(--payup-placeholder);
+    font-weight: 400;
+}
+
+.btn-login {
+    background: var(--payup-slate);
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.btn-login:hover {
+    background: var(--payup-slate-dark);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(53, 78, 99, 0.28);
+}
+
+.btn-login:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 767.98px) {
+    .login-card {
+        padding: 40px 28px 48px;
+    }
+
+    .logo-container {
+        margin-bottom: 36px;
+    }
+
+    .payup-logo {
+        font-size: 34px;
+    }
+
+    .login-form {
+        max-width: 100%;
+    }
+}
