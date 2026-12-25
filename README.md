@@ -21,38 +21,42 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Learning Laravel
+# PayUp
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Aplikasi web **sistem penggajian dan upah karyawan UMKM** berbasis Laravel dan MySQL. Admin mengelola data jabatan dan karyawan, menghitung gaji secara otomatis berdasarkan rule transaksi (tunjangan, lembur, potongan absen), lalu mencetak slip gaji. Karyawan dapat login untuk melihat profil dan riwayat gajinya sendiri.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Project akhir mata kuliah pemrograman web.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi
 
-## Agentic Development
+- Laravel
+- MySQL
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Anggota Tim Kelompok "Ctrl-Alt-Delete"
 
-```bash
-composer require laravel/boost --dev
+| No  | Nama      | NPM        |
+| --- | --------- | ---------- |
+| 1   | Danayaksa | 1402025013 |
+| 2   | Andi      | 1402025008 |
+| 3   | Dio       | 1402025017 |
 
-php artisan boost:install
-```
+## Pembagian Tugas
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+| No  | Modul           | Tugas                                                          | Penanggung Jawab |
+| --- | --------------- | -------------------------------------------------------------- | ---------------- |
+| 1   | Fondasi         | Membuat PDM, setup project Laravel, dan membuat database MySQL | Danayaksa        |
+| 2   | Fondasi         | Membuat CDM                                                    | Andi             |
+| 3   | Fondasi         | Membuat flowchart                                              | Dio              |
+| 4   | Autentikasi     | Membuat halaman login                                          | Danayaksa        |
+| 5   | Autentikasi     | Membuat login/logout admin                                     | Danayaksa        |
+| 6   | Autentikasi     | Membuat create akun                                            | Danayaksa        |
+| 7   | Master Jabatan  | Membuat read daftar master jabatan                             | Dio              |
+| 8   | Master Jabatan  | Membuat create master jabatan                                  | Dio              |
+| 9   | Master Karyawan | Membuat read daftar master karyawan                            | Andi             |
+| 10  | Master Karyawan | Membuat read profil pribadi master karyawan                    | Andi             |
 
-## Contributing
+### Ringkasan per Anggota
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Danayaksa:** tugas 1, 4, 5, 6
+- **Andi:** tugas 2, 9, 10
+- **Dio:** tugas 3, 7, 8
