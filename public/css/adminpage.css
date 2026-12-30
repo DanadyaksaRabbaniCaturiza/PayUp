@@ -1,118 +1,201 @@
-:root {
-    --payup-slate: #354e63;
-    --payup-slate-dark: #273b4c;
-    --payup-slate-soft: #536e84;
-    --payup-sky: #7ec6ff;
-    --payup-sky-soft: #e8f5ff;
-    --payup-border: #dce7f0;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    font-family:
-        "Inter",
-        -apple-system,
-        BlinkMacSystemFont,
-        sans-serif;
-    margin: 0;
-    min-height: 100vh;
-    background: #ffffff;
-    color: var(--payup-slate);
-}
-
-.admin-wrapper {
-    min-height: 100vh;
-    padding: 0;
-}
-
-.admin-shell {
-    width: 100%;
-    min-height: 100vh;
-    background: #ffffff;
-    border: none;
-    border-radius: 0;
-    display: flex;
-    flex-direction: column;
-    /* Jangan pakai overflow: hidden di sini agar navbar sticky tetap berfungsi */
-}
-
-/* Navbar sticky di atas saat di-scroll */
-/* Background navbar tetap full width & sticky di atas */
-.payup-navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1030;
-    width: 100%;
-    background: #f7fbff;
-    border-bottom: 1px solid var(--payup-border);
-    padding: 14px 28px;
-}
-
-/* Isi navbar tetap di tengah saat zoom out */
-.payup-navbar > .container-fluid {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0;
-}
-
 /* Area konten tetap di tengah saat zoom out */
 .admin-content {
     flex: 1;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 32px 28px;
+    padding: 32px 28px 56px;
     background: #ffffff;
 }
 
-.payup-logo {
+/* Header Dashboard */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.dashboard-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--payup-slate);
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.dashboard-subtitle {
+    font-size: 14px;
+    color: var(--payup-slate-soft);
+    margin: 4px 0 0;
+}
+
+.period-badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 28px;
-    font-style: italic;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    text-decoration: none;
-    user-select: none;
-}
-
-.payup-logo .pay-text {
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
     color: var(--payup-slate);
-}
-
-.payup-logo .up-badge {
-    background: var(--payup-slate);
-    color: #ffffff;
-    border-radius: 6px;
-    padding: 1px 7px 2px 5px;
-    line-height: 1.05;
-    display: inline-block;
-}
-
-.payup-navbar .nav-link {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--payup-slate-soft);
-    padding: 8px 14px !important;
-    border-radius: 10px;
-    transition:
-        background-color 0.18s ease,
-        color 0.18s ease;
-}
-
-.payup-navbar .nav-link:hover {
     background: var(--payup-sky-soft);
-    color: var(--payup-slate);
+    border-radius: 9999px;
+    white-space: nowrap;
 }
 
-.payup-navbar .nav-link.active {
-    background: var(--payup-slate);
-    color: #ffffff;
+/* KPI Grid 2x2 */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid var(--payup-border);
+    border-radius: 14px;
+    padding: 20px 22px;
+}
+
+.kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--payup-slate-soft);
+    margin: 0 0 8px;
+}
+
+.kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--payup-slate);
+    line-height: 1.15;
+    margin: 0 0 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-value.paid {
+    color: #15803d;
+}
+
+.kpi-value.pending {
+    color: #c2410c;
+}
+
+.kpi-sub {
+    font-size: 13px;
+    color: var(--payup-slate-soft);
+    margin: 0;
+}
+
+/* Card Tabel Payroll Terbaru */
+.dashboard-table-card {
+    background: #ffffff;
+    border: 1px solid var(--payup-border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.dashboard-table-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--payup-border);
+}
+
+.dashboard-table-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--payup-slate);
+    margin: 0;
+}
+
+.link-see-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--payup-slate);
+    text-decoration: none;
+}
+
+.link-see-all:hover {
+    text-decoration: underline;
+}
+
+.dashboard-table {
+    width: 100%;
+    min-width: 640px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.dashboard-table thead th {
+    background: #f5f9fc;
+    color: var(--payup-slate-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--payup-border);
+    white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #edf3f8;
+    color: var(--payup-slate);
+    vertical-align: middle;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8fbfe;
+}
+
+.emp-name {
+    font-weight: 700;
+    color: var(--payup-slate);
+    display: block;
+}
+
+.emp-sub {
+    font-size: 12.5px;
+    color: var(--payup-slate-soft);
+    display: block;
+}
+
+.nominal {
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Badge Status */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-dibayar {
+    background: #e6f6ee;
+    color: #166534;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
 }
 
 /* Buttons */
@@ -133,31 +216,6 @@ body {
     background: var(--payup-slate-dark);
     color: #ffffff;
     box-shadow: 0 6px 16px rgba(53, 78, 99, 0.24);
-}
-
-.btn-logout {
-    background: #ffffff;
-    color: var(--payup-slate);
-    border: 1.5px solid #cfdce6;
-    border-radius: 9999px;
-    padding: 7px 18px;
-    font-size: 13.5px;
-    font-weight: 600;
-    transition: all 0.2s ease;
-}
-
-.btn-logout:hover {
-    background: #fef2f2;
-    color: #dc2626;
-    border-color: #fecaca;
-}
-
-/* Area konten full width */
-.admin-content {
-    flex: 1;
-    width: 100%;
-    padding: 32px;
-    background: #ffffff;
 }
 
 /* Modal */
@@ -220,11 +278,11 @@ body {
 }
 
 @media (max-width: 767.98px) {
-    .payup-navbar {
-        padding: 12px 18px;
+    .admin-content {
+        padding: 20px 16px 40px;
     }
 
-    .admin-content {
-        padding: 20px;
+    .kpi-grid {
+        grid-template-columns: 1fr;
     }
 }

@@ -15,12 +15,12 @@ class AuthController extends Controller
     {
         if (session('id_user')) {
             if (session('role') === 'admin') {
-                return redirect('/adminpage');
+                return redirect('/admin');
             }
             return redirect('/karyawan/' . session('id_karyawan'));
         }
 
-        return view('loginpage');
+        return view('login');
     }
 
     public function processLogin(Request $request)
@@ -43,7 +43,7 @@ class AuthController extends Controller
             ]);
 
             if ($user->role === 'admin') {
-                return redirect('/adminpage');
+                return redirect('/admin');
             }
 
             return redirect("/karyawan/{$user->id_karyawan}");
@@ -69,7 +69,7 @@ class AuthController extends Controller
         }
 
         $jabatanList = Jabatan::all();
-        return view('adminpage', compact('jabatanList'));
+        return view('admin', compact('jabatanList'));
     }
 
     public function makeAccount(Request $request)
@@ -104,6 +104,6 @@ class AuthController extends Controller
             $user->save();
         });
 
-        return redirect('/adminpage')->with('success', 'Akun karyawan berhasil ditambahkan!');
+        return redirect('/admin')->with('success', 'Akun karyawan berhasil ditambahkan!');
     }
 }

@@ -1,0 +1,93 @@
+/* Navbar sticky di atas saat di-scroll */
+.payup-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    width: 100%;
+    background: #f7fbff;
+    border-bottom: 1px solid var(--payup-border);
+    padding: 14px 28px;
+}
+
+/* Isi navbar tetap di tengah saat zoom out */
+.payup-navbar > .container-fluid {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.payup-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+    user-select: none;
+}
+
+.payup-logo .pay-text {
+    color: var(--payup-slate);
+}
+
+.payup-logo .up-badge {
+    background: var(--payup-slate);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 1px 7px 2px 5px;
+    line-height: 1.05;
+    display: inline-block;
+}
+
+.payup-navbar .nav-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--payup-slate-soft);
+    padding: 8px 14px !important;
+    border-radius: 10px;
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.payup-navbar .nav-link:hover {
+    background: var(--payup-sky-soft);
+    color: var(--payup-slate);
+}
+
+.payup-navbar .nav-link.active {
+    background: var(--payup-slate);
+    color: #ffffff;
+}
+
+.btn-logout {
+    background: #ffffff;
+    color: var(--payup-slate);
+    border: 1.5px solid #cfdce6;
+    border-radius: 9999px;
+    padding: 7px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-logout:hover {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+@media (max-width: 767.98px) {
+    .payup-navbar {
+        padding: 12px 18px;
+    }
+}
