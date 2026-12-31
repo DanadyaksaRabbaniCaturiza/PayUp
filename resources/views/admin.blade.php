@@ -1,12 +1,10 @@
 @extends('layouts.app')
-@section('title', 'PayUp - Admin Page')
+@section('title', 'PayUp - Dashboard')
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/adminpage.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 @endpush
 @section('content')
-
     <main class="admin-content">
-
         <!-- Header Dashboard -->
         <div class="dashboard-header">
             <div>

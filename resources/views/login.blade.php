@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'PayUp - Login')
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/loginpage.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 @endpush
 @section('content')
     <main class="login-wrapper">

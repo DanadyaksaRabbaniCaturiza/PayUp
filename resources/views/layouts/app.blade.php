@@ -13,12 +13,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('Assets/favicon-32x32.png') }}">
     @stack('styles')
 </head>
 
 <body>
-    @if (!request()->is('login'))
+    @if (!request()->is('login', '/'))
         <nav class="navbar navbar-expand-lg payup-navbar">
             <div class="container-fluid px-0">
                 <a class="navbar-brand payup-logo" href="{{ url('/admin') }}">
