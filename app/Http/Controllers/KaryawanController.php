@@ -139,22 +139,23 @@ class KaryawanController extends Controller
             'password'      => 'nullable|string|min:6',
         ]);
 
-        // 1. Update tabel karyawan
+        //Update tabel karyawan
         Karyawan::where('id_karyawan', $id)->update([
             'nama_karyawan' => $data['nama_karyawan'],
             'no_telepon'    => $data['no_telepon'],
             'alamat'        => $data['alamat'],
         ]);
 
-        // 2. Update tabel users (password hanya diubah jika diisi)
+        //Update tabel users
         $userData = ['username' => $data['username']];
+        
         if ($request->filled('password')) {
             $userData['password'] = Hash::make($data['password']);
         }
 
         User::where('id_karyawan', $id)->update($userData);
 
-        // 3. Sinkronkan session jika mengedit akun sendiri
+        //Sinkronkan session jika mengedit akun sendiri
         if ((int) session('id_karyawan') === (int) $id) {
             session(['username' => $data['username']]);
         }

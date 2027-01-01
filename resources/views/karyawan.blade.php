@@ -3,28 +3,6 @@
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/list.css') }}">
     <style>
-        .btn-delete-icon {
-            background: transparent;
-            border: none;
-            padding: 6px;
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background-color 0.18s ease;
-        }
-
-        .btn-delete-icon:hover {
-            background-color: #fee2e2;
-        }
-
-        .trash-icon {
-            width: 18px;
-            height: 18px;
-            object-fit: contain;
-        }
-
         .emp-link {
             color: var(--payup-slate);
             text-decoration: none;
@@ -92,7 +70,8 @@
                                 <td>{{ $k->no_telepon ?? '-' }}</td>
                                 <td>{{ \Carbon\Carbon::parse($k->tanggal_masuk)->format('d-m-Y') }}</td>
                                 <td class="ps-3">
-                                    <form action="{{ route('karyawan.delete', $k->id_karyawan) }}" method="POST" class="m-0"
+                                    <form action="{{ route('karyawan.delete', $k->id_karyawan) }}" method="POST"
+                                        class="m-0"
                                         onsubmit="return confirm('Yakin ingin menghapus {{ $k->nama_karyawan }} beserta akunnya?')">
                                         @csrf
                                         @method('DELETE')
@@ -140,8 +119,9 @@
                             <div class="row g-3 mb-3">
                                 <div class="col-12 col-sm-5">
                                     <label for="nomor_induk" class="form-label small fw-semibold">Nomor Induk</label>
-                                    <input type="text" class="form-control payup-field" id="nomor_induk" name="nomor_induk"
-                                        value="{{ old('nomor_induk') }}" maxlength="20" placeholder="EMP-001" required>
+                                    <input type="text" class="form-control payup-field" id="nomor_induk"
+                                        name="nomor_induk" value="{{ old('nomor_induk') }}" maxlength="20"
+                                        placeholder="EMP-001" required>
                                 </div>
                                 <div class="col-12 col-sm-7">
                                     <label for="nama_karyawan" class="form-label small fw-semibold">Nama Karyawan</label>
@@ -159,8 +139,9 @@
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     <label for="no_telepon" class="form-label small fw-semibold">No. Telp</label>
-                                    <input type="tel" class="form-control payup-field" id="no_telepon" name="no_telepon"
-                                        value="{{ old('no_telepon') }}" maxlength="15" placeholder="0xxxxxxxxxxx">
+                                    <input type="tel" class="form-control payup-field" id="no_telepon"
+                                        name="no_telepon" value="{{ old('no_telepon') }}" maxlength="15"
+                                        placeholder="0xxxxxxxxxxx">
                                 </div>
                             </div>
 
@@ -180,28 +161,30 @@
                                     </select>
                                 </div>
                                 <div class="col-12 col-sm-5">
-                                    <label for="gaji_pokok_preview" class="form-label small fw-semibold">Gaji Pokok</label>
-                                    <input type="text" class="form-control payup-field bg-light" id="gaji_pokok_preview"
-                                        placeholder="Rp 0" readonly>
+                                    <label for="gaji_pokok_preview" class="form-label small fw-semibold">Gaji
+                                        Pokok</label>
+                                    <input type="text" class="form-control payup-field bg-light"
+                                        id="gaji_pokok_preview" placeholder="Rp 0" readonly>
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="tanggal_masuk" class="form-label small fw-semibold">Tanggal Masuk</label>
-                                <input type="date" class="form-control payup-field" id="tanggal_masuk" name="tanggal_masuk"
-                                    value="{{ old('tanggal_masuk') }}" required>
+                                <input type="date" class="form-control payup-field" id="tanggal_masuk"
+                                    name="tanggal_masuk" value="{{ old('tanggal_masuk') }}" required>
                             </div>
 
                             <div class="row g-3 mb-1">
                                 <div class="col-12 col-sm-6">
                                     <label for="username" class="form-label small fw-semibold">Username</label>
-                                    <input type="text" class="form-control payup-field" id="username" name="username"
-                                        value="{{ old('username') }}" maxlength="50" placeholder="Username login" required>
+                                    <input type="text" class="form-control payup-field" id="username"
+                                        name="username" value="{{ old('username') }}" maxlength="50"
+                                        placeholder="Username login" required>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     <label for="password" class="form-label small fw-semibold">Password</label>
-                                    <input type="password" class="form-control payup-field" id="password" name="password"
-                                        placeholder="Password login" required>
+                                    <input type="password" class="form-control payup-field" id="password"
+                                        name="password" placeholder="Password login" required>
                                 </div>
                             </div>
                         </div>
@@ -235,7 +218,7 @@
 
     @if ($errors->any())
         <script>
-            document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('DOMContentLoaded', function() {
                 const modalEl = document.getElementById('tambahAkunModal');
                 if (modalEl && typeof bootstrap !== 'undefined') {
                     new bootstrap.Modal(modalEl).show();
