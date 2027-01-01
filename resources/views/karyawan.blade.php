@@ -24,6 +24,16 @@
             height: 18px;
             object-fit: contain;
         }
+
+        .emp-link {
+            color: var(--payup-slate);
+            text-decoration: none;
+        }
+
+        .emp-link:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
     </style>
 @endpush
 @section('content')
@@ -71,15 +81,18 @@
                             <tr>
                                 <td class="ps-3">{{ $loop->iteration }}</td>
                                 <td class="fw-semibold">{{ $k->nomor_induk }}</td>
-                                <td class="fw-bold">{{ $k->nama_karyawan }}</td>
+                                <td class="fw-bold">
+                                    <a href="{{ route('karyawan.showProfile', $k->id_karyawan) }}" class="emp-link">
+                                        {{ $k->nama_karyawan }}
+                                    </a>
+                                </td>
                                 <td>{{ $k->nama_jabatan }}</td>
                                 <td>{{ $k->username ?? '-' }}</td>
                                 <td>{{ $k->alamat ?? '-' }}</td>
                                 <td>{{ $k->no_telepon ?? '-' }}</td>
                                 <td>{{ \Carbon\Carbon::parse($k->tanggal_masuk)->format('d-m-Y') }}</td>
                                 <td class="ps-3">
-                                    <form action="{{ url('/karyawan/' . $k->id_karyawan) }}" method="POST"
-                                        class="m-0"
+                                    <form action="{{ route('karyawan.delete', $k->id_karyawan) }}" method="POST" class="m-0"
                                         onsubmit="return confirm('Yakin ingin menghapus {{ $k->nama_karyawan }} beserta akunnya?')">
                                         @csrf
                                         @method('DELETE')
@@ -107,7 +120,6 @@
                     <form action="{{ url('/registerAkunBaru') }}" method="POST">
                         @csrf
                         <input type="hidden" name="role" value="karyawan">
-
                         <div class="modal-header border-bottom-0 pb-0">
                             <h5 class="modal-title fw-bold" id="tambahAkunModalLabel">Tambah Akun Karyawan</h5>
                             <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
@@ -128,9 +140,8 @@
                             <div class="row g-3 mb-3">
                                 <div class="col-12 col-sm-5">
                                     <label for="nomor_induk" class="form-label small fw-semibold">Nomor Induk</label>
-                                    <input type="text" class="form-control payup-field" id="nomor_induk"
-                                        name="nomor_induk" value="{{ old('nomor_induk') }}" maxlength="20"
-                                        placeholder="EMP-001" required>
+                                    <input type="text" class="form-control payup-field" id="nomor_induk" name="nomor_induk"
+                                        value="{{ old('nomor_induk') }}" maxlength="20" placeholder="EMP-001" required>
                                 </div>
                                 <div class="col-12 col-sm-7">
                                     <label for="nama_karyawan" class="form-label small fw-semibold">Nama Karyawan</label>
@@ -148,9 +159,8 @@
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     <label for="no_telepon" class="form-label small fw-semibold">No. Telp</label>
-                                    <input type="tel" class="form-control payup-field" id="no_telepon"
-                                        name="no_telepon" value="{{ old('no_telepon') }}" maxlength="15"
-                                        placeholder="0xxxxxxxxxxx">
+                                    <input type="tel" class="form-control payup-field" id="no_telepon" name="no_telepon"
+                                        value="{{ old('no_telepon') }}" maxlength="15" placeholder="0xxxxxxxxxxx">
                                 </div>
                             </div>
 
@@ -162,7 +172,7 @@
                                         @isset($jabatanList)
                                             @foreach ($jabatanList as $j)
                                                 <option value="{{ $j->id_jabatan }}" data-gaji="{{ $j->gaji_pokok }}"
-                                                    {{ old('id_jabatan') == $j->id_jabatan ? 'selected' : '' }}>
+                                                    @selected(old('id_jabatan') == $j->id_jabatan)>
                                                     {{ $j->nama_jabatan }}
                                                 </option>
                                             @endforeach
@@ -171,28 +181,27 @@
                                 </div>
                                 <div class="col-12 col-sm-5">
                                     <label for="gaji_pokok_preview" class="form-label small fw-semibold">Gaji Pokok</label>
-                                    <input type="text" class="form-control payup-field bg-light"
-                                        id="gaji_pokok_preview" placeholder="Rp 0" readonly>
+                                    <input type="text" class="form-control payup-field bg-light" id="gaji_pokok_preview"
+                                        placeholder="Rp 0" readonly>
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="tanggal_masuk" class="form-label small fw-semibold">Tanggal Masuk</label>
-                                <input type="date" class="form-control payup-field" id="tanggal_masuk"
-                                    name="tanggal_masuk" value="{{ old('tanggal_masuk') }}" required>
+                                <input type="date" class="form-control payup-field" id="tanggal_masuk" name="tanggal_masuk"
+                                    value="{{ old('tanggal_masuk') }}" required>
                             </div>
 
                             <div class="row g-3 mb-1">
                                 <div class="col-12 col-sm-6">
                                     <label for="username" class="form-label small fw-semibold">Username</label>
                                     <input type="text" class="form-control payup-field" id="username" name="username"
-                                        value="{{ old('username') }}" maxlength="50" placeholder="Username login"
-                                        required>
+                                        value="{{ old('username') }}" maxlength="50" placeholder="Username login" required>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     <label for="password" class="form-label small fw-semibold">Password</label>
-                                    <input type="password" class="form-control payup-field" id="password"
-                                        name="password" placeholder="Password login" required>
+                                    <input type="password" class="form-control payup-field" id="password" name="password"
+                                        placeholder="Password login" required>
                                 </div>
                             </div>
                         </div>

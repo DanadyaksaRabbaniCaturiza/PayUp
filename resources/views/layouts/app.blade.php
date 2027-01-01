@@ -31,25 +31,27 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="collapse navbar-collapse" id="adminNavbarContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('admin', 'admin/*') ? 'active' : '' }}"
-                                href="{{ url('/admin') }}">Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('jabatan', 'jabatan/*') ? 'active' : '' }}"
-                                href="{{ url('/jabatan') }}">Jabatan</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('karyawan', 'karyawan/*') ? 'active' : '' }}"
-                                href="{{ url('/karyawan') }}">Karyawan</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->is('penggajian', 'penggajian/*') ? 'active' : '' }}"
-                                href="{{ url('/penggajian') }}">Penggajian</a>
-                        </li>
-                    </ul>
+                @if (session('role') == 'admin')
+                    <div class="collapse navbar-collapse" id="adminNavbarContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->is('admin', 'admin/*') ? 'active' : '' }}"
+                                    href="{{ url('/admin') }}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->is('jabatan', 'jabatan/*') ? 'active' : '' }}"
+                                    href="{{ url('/jabatan') }}">Jabatan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->is('karyawan', 'karyawan/*') ? 'active' : '' }}"
+                                    href="{{ url('/karyawan') }}">Karyawan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->is('penggajian', 'penggajian/*') ? 'active' : '' }}"
+                                    href="{{ url('/penggajian') }}">Penggajian</a>
+                            </li>
+                        </ul>
+                @endif
 
                     <div
                         class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">

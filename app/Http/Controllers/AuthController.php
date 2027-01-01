@@ -15,7 +15,7 @@ class AuthController extends Controller
             if (session('role') === 'admin') {
                 return redirect('/admin');
             }
-            return redirect('/karyawan/' . session('id_karyawan'));
+            return redirect('/profile/' . session('id_karyawan'));
         }
 
         return view('login');
@@ -44,7 +44,7 @@ class AuthController extends Controller
                 return redirect('/admin');
             }
 
-            return redirect("/karyawan/{$user->id_karyawan}");
+            return redirect("/profile/{$user->id_karyawan}");
         }
 
         return back()
@@ -54,6 +54,7 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        $request->session()->flush();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

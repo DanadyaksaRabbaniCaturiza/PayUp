@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Karyawan;
 use App\Models\Jabatan;
+use App\Models\Penggajian;
+use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
@@ -14,7 +16,7 @@ class KaryawanController extends Controller
     public function showKaryawan(Request $request)
     {
         if (!session('id_user') || session('role') !== 'admin') {
-            return redirect('/login');
+            return redirect('/login')->with('error', 'Silakan login terlebih dahulu.');
         }
 
         $cari = $request->query('cari');
@@ -22,6 +24,7 @@ class KaryawanController extends Controller
         $daftar_karyawan = Karyawan::join('jabatan', 'karyawan.id_jabatan', '=', 'jabatan.id_jabatan')
             ->leftjoin('users', 'karyawan.id_karyawan', '=', 'users.id_karyawan')
             ->select(
+                'karyawan.id_karyawan',
                 'karyawan.nomor_induk',
                 'karyawan.nama_karyawan',
                 'jabatan.nama_jabatan',
@@ -42,6 +45,32 @@ class KaryawanController extends Controller
         $jabatanList = Jabatan::orderBy('nama_jabatan')->get();
 
         return view('karyawan', compact('daftar_karyawan', 'jabatanList', 'cari'));
+    }
+
+    public function showProfile($id)
+    {
+        if (!session('id_user')) {
+            return redirect('/login')->with('error', 'Silakan login terlebih dahulu.');
+        }
+
+        if (session('role') !== 'admin' && (int) session('id_karyawan') !== (int) $id) {
+            abort(403, 'Tidak boleh melihat akun orang lain.');
+        }
+
+        $karyawan = Karyawan::join('jabatan', 'karyawan.id_jabatan', '=', 'jabatan.id_jabatan')
+            ->leftjoin('users', 'karyawan.id_karyawan', '=', 'users.id_karyawan')
+            ->select(
+                'karyawan.*',
+                'jabatan.*',
+                'users.username'
+            )
+            ->where('karyawan.id_karyawan', $id)->first();
+
+        abort_if(!$karyawan, 404);
+
+        $riwayatPenggajian = Penggajian::where('id_karyawan', $id)->get();
+
+        return view('profile', compact('karyawan', 'riwayatPenggajian'));
     }
 
     public function makeAccount(Request $request)
@@ -65,7 +94,6 @@ class KaryawanController extends Controller
             $karyawan->alamat        = $request->alamat;
             $karyawan->no_telepon    = $request->no_telepon;
             $karyawan->tanggal_masuk = $request->tanggal_masuk;
-            $karyawan->status        = 'aktif';
             $karyawan->save();
 
             $user = new User();
@@ -76,6 +104,61 @@ class KaryawanController extends Controller
             $user->save();
         });
 
-        return redirect('/admin')->with('success', 'Akun karyawan berhasil ditambahkan!');
+        return redirect('/karyawan')->with('success', 'Akun karyawan berhasil ditambahkan!');
+    }
+
+    public function deleteKaryawan($id)
+    {
+        if (!session('id_user') || session('role') !== 'admin') {
+            abort(403, 'Hanya admin yang boleh menghapus karyawan.');
+        }
+
+        DB::transaction(function () use ($id) {
+            Penggajian::where('id_karyawan', $id)->delete();
+            Karyawan::where('id_karyawan', $id)->firstOrFail()->delete();
+        });
+
+        return redirect('/karyawan')->with('success', 'Karyawan berhasil dihapus');
+    }
+
+    public function updateKaryawan(Request $request, $id)
+    {
+        if (!session('id_user')) {
+            return redirect('/login')->with('error', 'Silakan login terlebih dahulu.');
+        }
+
+        if (session('role') !== 'admin' && (int) session('id_karyawan') !== (int) $id) {
+            abort(403, 'Tidak boleh mengedit akun orang lain.');
+        }
+
+        $data = $request->validate([
+            'nama_karyawan' => 'required|string|max:100',
+            'no_telepon'    => 'nullable|string|max:15',
+            'alamat'        => 'nullable|string|max:255',
+            'username'      => ['required', 'string', 'max:50', Rule::unique('users', 'username')->ignore($id, 'id_karyawan')],
+            'password'      => 'nullable|string|min:6',
+        ]);
+
+        // 1. Update tabel karyawan
+        Karyawan::where('id_karyawan', $id)->update([
+            'nama_karyawan' => $data['nama_karyawan'],
+            'no_telepon'    => $data['no_telepon'],
+            'alamat'        => $data['alamat'],
+        ]);
+
+        // 2. Update tabel users (password hanya diubah jika diisi)
+        $userData = ['username' => $data['username']];
+        if ($request->filled('password')) {
+            $userData['password'] = Hash::make($data['password']);
+        }
+
+        User::where('id_karyawan', $id)->update($userData);
+
+        // 3. Sinkronkan session jika mengedit akun sendiri
+        if ((int) session('id_karyawan') === (int) $id) {
+            session(['username' => $data['username']]);
+        }
+
+        return redirect('/profile/' . $id)->with('success', 'Update berhasil');
     }
 }
