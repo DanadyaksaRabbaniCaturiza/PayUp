@@ -1,0 +1,26 @@
+:root {
+    --payup-slate: #354e63;
+    --payup-slate-dark: #273b4c;
+    --payup-slate-soft: #536e84;
+    --payup-sky: #7ec6ff;
+    --payup-sky-soft: #e8f5ff;
+    --payup-border: #dce7f0;
+    --payup-muted: #bfc7ce;
+    --payup-placeholder: #7c90a0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: #ffffff;
+    color: var(--payup-slate);
+}

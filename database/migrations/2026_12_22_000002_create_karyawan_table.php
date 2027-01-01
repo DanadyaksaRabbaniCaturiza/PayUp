@@ -20,13 +20,12 @@ return new class extends Migration
             $table->string('alamat', 255)->nullable();
             $table->string('no_telepon', 15)->nullable();
             $table->date('tanggal_masuk');
-            $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
             $table->timestamps();
 
             $table->foreign('id_jabatan')
-                  ->references('id_jabatan')->on('jabatan')
-                  ->onDelete('restrict')   // jabatan yang masih dipakai tidak bisa dihapus
-                  ->onUpdate('cascade');
+                ->references('id_jabatan')->on('jabatan')
+                ->onDelete('restrict')   // jabatan yang masih dipakai tidak bisa dihapus
+                ->onUpdate('cascade');
         });
     }
 

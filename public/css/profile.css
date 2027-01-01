@@ -1,0 +1,235 @@
+/* Wrapper utama (tetap di tengah saat zoom out) */
+.profile-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 28px 56px;
+}
+
+/* 1. Banner Header Profil */
+.profile-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background-color: var(--payup-sky-soft);
+    border: 1.5px solid var(--payup-sky);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+}
+
+.profile-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--payup-slate);
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+}
+
+.profile-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    color: var(--payup-slate-soft);
+}
+
+.btn-profile-outline {
+    background-color: #ffffff;
+    color: var(--payup-slate);
+    border: 1px solid #cfdce6;
+    border-radius: 9999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.btn-profile-outline:hover {
+    background-color: #f8fbfe;
+    border-color: var(--payup-slate);
+    color: var(--payup-slate-dark);
+}
+
+/* 2. Grid 2 Kolom Informasi */
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.info-card {
+    background-color: #ffffff;
+    border: 1px solid var(--payup-border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.info-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--payup-slate);
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf3f8;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 13.5px;
+    align-items: baseline;
+}
+
+.info-label {
+    color: var(--payup-slate-soft);
+}
+
+.info-value {
+    color: var(--payup-slate);
+    font-weight: 700;
+    word-break: break-word;
+}
+
+/* Kotak Total Gaji Dasar */
+.salary-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding: 14px 16px;
+    background-color: #f2f7fb;
+    border-radius: 10px;
+}
+
+.salary-total-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--payup-slate-soft);
+}
+
+.salary-total-value {
+    font-size: 17px;
+    font-weight: 800;
+    color: #15803d;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 3. Card Tabel Riwayat Penggajian */
+.payroll-card {
+    background-color: #ffffff;
+    border: 1px solid var(--payup-border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.payroll-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #edf3f8;
+}
+
+.payroll-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--payup-slate);
+    margin: 0;
+}
+
+.payroll-table {
+    width: 100%;
+    min-width: 780px;
+    margin: 0;
+    font-size: 13.5px;
+}
+
+.payroll-table thead th {
+    background-color: #f5f9fc;
+    color: var(--payup-slate-soft);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--payup-border);
+    white-space: nowrap;
+}
+
+.payroll-table tbody td {
+    padding: 15px 18px;
+    color: var(--payup-slate-soft);
+    border-bottom: 1px solid #edf3f8;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.payroll-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.payroll-table tbody tr:hover {
+    background-color: #f8fbfe;
+}
+
+.cell-period {
+    color: var(--payup-slate) !important;
+    font-weight: 700;
+}
+
+.cell-net {
+    color: #15803d !important;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Badge Status */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-dibayar {
+    background-color: #e6f6ee;
+    color: #166534;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* Responsif */
+@media (max-width: 767.98px) {
+    .profile-page {
+        padding: 20px 16px 40px;
+    }
+
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-row {
+        grid-template-columns: 120px 1fr;
+    }
+}

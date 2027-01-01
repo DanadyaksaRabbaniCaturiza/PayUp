@@ -4,10 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Jabatan;
-use App\Models\Karyawan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -15,12 +13,12 @@ class AuthController extends Controller
     {
         if (session('id_user')) {
             if (session('role') === 'admin') {
-                return redirect('/adminpage');
+                return redirect('/admin');
             }
-            return redirect('/karyawan/' . session('id_karyawan'));
+            return redirect('/profile/' . session('id_karyawan'));
         }
 
-        return view('loginpage');
+        return view('login');
     }
 
     public function processLogin(Request $request)
@@ -43,10 +41,10 @@ class AuthController extends Controller
             ]);
 
             if ($user->role === 'admin') {
-                return redirect('/adminpage');
+                return redirect('/admin');
             }
 
-            return redirect("/karyawan/{$user->id_karyawan}");
+            return redirect("/profile/{$user->id_karyawan}");
         }
 
         return back()
@@ -56,6 +54,7 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        $request->session()->flush();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
@@ -69,41 +68,6 @@ class AuthController extends Controller
         }
 
         $jabatanList = Jabatan::all();
-        return view('adminpage', compact('jabatanList'));
-    }
-
-    public function makeAccount(Request $request)
-    {
-        $request->validate([
-            'nomor_induk'   => 'required|string|max:20|unique:karyawan,nomor_induk',
-            'nama_karyawan' => 'required|string|max:100',
-            'id_jabatan'    => 'required|exists:jabatan,id_jabatan',
-            'alamat'        => 'nullable|string|max:255',
-            'no_telepon'    => 'nullable|string|max:15',
-            'tanggal_masuk' => 'required|date',
-            'username'      => 'required|string|max:50|unique:users,username',
-            'password'      => 'required|string|min:6',
-        ]);
-
-        DB::transaction(function () use ($request) {
-            $karyawan = new Karyawan();
-            $karyawan->nomor_induk   = $request->nomor_induk;
-            $karyawan->nama_karyawan = $request->nama_karyawan;
-            $karyawan->id_jabatan    = $request->id_jabatan;
-            $karyawan->alamat        = $request->alamat;
-            $karyawan->no_telepon    = $request->no_telepon;
-            $karyawan->tanggal_masuk = $request->tanggal_masuk;
-            $karyawan->status        = 'aktif';
-            $karyawan->save();
-
-            $user = new User();
-            $user->id_karyawan = $karyawan->id_karyawan;
-            $user->username    = $request->username;
-            $user->password    = Hash::make($request->password);
-            $user->role        = 'karyawan';
-            $user->save();
-        });
-
-        return redirect('/adminpage')->with('success', 'Akun karyawan berhasil ditambahkan!');
+        return view('admin', compact('jabatanList'));
     }
 }
