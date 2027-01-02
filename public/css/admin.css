@@ -1,13 +1,3 @@
-/* Area konten tetap di tengah saat zoom out */
-.admin-content {
-    flex: 1;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 32px 28px 56px;
-    background: #ffffff;
-}
-
 /* Header Dashboard */
 .dashboard-header {
     display: flex;
@@ -32,7 +22,7 @@
     margin: 4px 0 0;
 }
 
-.period-badge {
+/* .period-badge {
     display: inline-flex;
     align-items: center;
     padding: 7px 14px;
@@ -42,7 +32,7 @@
     background: var(--payup-sky-soft);
     border-radius: 9999px;
     white-space: nowrap;
-}
+} */
 
 /* KPI Grid 2x2 */
 .kpi-grid {
@@ -277,11 +267,100 @@
     color: #ffffff;
 }
 
-@media (max-width: 767.98px) {
-    .admin-content {
-        padding: 20px 16px 40px;
-    }
+.filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 160px 115px 150px auto;
+    gap: 10px;
+    margin-bottom: 18px;
+}
 
+.emp-link {
+    color: var(--payup-slate);
+    font-weight: 700;
+    text-decoration: none;
+    display: block;
+}
+
+.emp-link:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.emp-sub {
+    font-size: 12px;
+    color: var(--payup-slate-soft);
+    display: block;
+}
+
+.money-deduct {
+    color: #dc2626;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.money-net {
+    color: #15803d;
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-btn {
+    border: none;
+    border-radius: 9999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.status-btn:hover {
+    opacity: 0.85;
+}
+
+.status-dibayar {
+    background-color: #e6f6ee;
+    color: #166534;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.estimate-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background-color: #f2f7fb;
+    border: 1px solid var(--payup-border);
+    border-radius: 10px;
+    margin-top: 16px;
+}
+
+.estimate-value {
+    font-size: 16px;
+    font-weight: 800;
+    color: #15803d;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 991.98px) {
+    .filter-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .filter-bar {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 780px) {
     .kpi-grid {
         grid-template-columns: 1fr;
     }

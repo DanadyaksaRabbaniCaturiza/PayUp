@@ -4,8 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Jabatan;
 use App\Models\Karyawan;
-use App\Models\Penggajian;
-use App\Models\Users;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -14,153 +12,91 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-
-        $jabatan = [
+        // 1. Data Jabatan
+        $jabatanData = [
             ['nama_jabatan' => 'IT Support',      'gaji_pokok' => 4500000, 'tunjangan_jabatan' => 300000],
             ['nama_jabatan' => 'UI/UX Designer',  'gaji_pokok' => 5500000, 'tunjangan_jabatan' => 400000],
             ['nama_jabatan' => 'Web Developer',   'gaji_pokok' => 6000000, 'tunjangan_jabatan' => 500000],
             ['nama_jabatan' => 'Project Manager', 'gaji_pokok' => 9000000, 'tunjangan_jabatan' => 1000000],
         ];
 
-        $karyawan = [
+        $jabatanMap = [];
+        foreach ($jabatanData as $row) {
+            $jabatanMap[$row['nama_jabatan']] = Jabatan::updateOrCreate(
+                ['nama_jabatan' => $row['nama_jabatan']],
+                [
+                    'gaji_pokok'        => $row['gaji_pokok'],
+                    'tunjangan_jabatan' => $row['tunjangan_jabatan'],
+                ]
+            );
+        }
+
+        // 2. Data Karyawan (id_jabatan diambil dinamis dari $jabatanMap)
+        $karyawanData = [
             [
-                'id_jabatan'    => 4,
+                'jabatan'       => 'Project Manager',
                 'nomor_induk'   => 'TMP-001',
                 'nama_karyawan' => 'Tony Stark',
                 'alamat'        => 'Stark Tower',
                 'no_telepon'    => '081234567890',
-                'tanggal_masuk' => '2026-12-30',
-                'created_at'    => now(),
-                'updated_at'    => now(),
+                'tanggal_masuk' => '2020-05-10', // Masa kerja >= 5 tahun (tunjangan 500.000)
             ],
             [
-                'id_jabatan'    => 3,
+                'jabatan'       => 'Web Developer',
                 'nomor_induk'   => 'TMP-002',
                 'nama_karyawan' => 'Thor',
                 'alamat'        => 'Asgard',
-                'no_telepon'    => '012121212121',
-                'tanggal_masuk' => '2026-12-30',
-                'created_at'    => now(),
-                'updated_at'    => now(),
+                'no_telepon'    => '081212121212',
+                'tanggal_masuk' => '2024-03-15', // Masa kerja 1-<3 tahun (tunjangan 150.000)
             ],
             [
-                'id_jabatan'    => 2,
+                'jabatan'       => 'UI/UX Designer',
                 'nomor_induk'   => 'TMP-003',
                 'nama_karyawan' => 'Steve',
-                'alamat'        => '',
-                'no_telepon'    => '',
-                'tanggal_masuk' => '2026-12-30',
-                'created_at'    => now(),
-                'updated_at'    => now(),
+                'alamat'        => null,
+                'no_telepon'    => null,
+                'tanggal_masuk' => '2026-08-01', // Masa kerja < 1 tahun (tunjangan 0)
             ],
         ];
 
-        $penggajian = [
-            [
-                'id_karyawan'          => 1,
-                'periode_bulan'        => 12,
-                'periode_tahun'        => 2026,
-                'jam_lembur'           => 2,
-                'hari_absen'           => 0,
-                'gaji_pokok'           => 9000000,
-                'tunjangan_jabatan'    => 1000000,
-                'tunjangan_masa_kerja' => 500000,
-                'upah_lembur'          => 100000,
-                'potongan_absen'       => 0,
-                'gaji_bersih'          => 10600000,
-                'tanggal_proses'       => '2026-12-30',
-                'status'               => 'dibayar',
-                'created_at'           => now(),
-                'updated_at'           => now(),
-            ],
-            [
-                'id_karyawan'          => 2,
-                'periode_bulan'        => 12,
-                'periode_tahun'        => 2026,
-                'jam_lembur'           => 4,
-                'hari_absen'           => 1,
-                'gaji_pokok'           => 6000000,
-                'tunjangan_jabatan'    => 500000,
-                'tunjangan_masa_kerja' => 200000,
-                'upah_lembur'          => 200000,
-                'potongan_absen'       => 200000,
-                'gaji_bersih'          => 6700000,
-                'tanggal_proses'       => '2026-12-30',
-                'status'               => 'pending',
-                'created_at'           => now(),
-                'updated_at'           => now(),
-            ],
-            [
-                'id_karyawan'          => 3,
-                'periode_bulan'        => 12,
-                'periode_tahun'        => 2026,
-                'jam_lembur'           => 0,
-                'hari_absen'           => 0,
-                'gaji_pokok'           => 5500000,
-                'tunjangan_jabatan'    => 400000,
-                'tunjangan_masa_kerja' => 150000,
-                'upah_lembur'          => 0,
-                'potongan_absen'       => 0,
-                'gaji_bersih'          => 6050000,
-                'tanggal_proses'       => '2026-12-30',
-                'status'               => 'dibayar',
-                'created_at'           => now(),
-                'updated_at'           => now(),
-            ],
-        ];
+        $karyawanMap = [];
+        foreach ($karyawanData as $row) {
+            $karyawanMap[$row['nomor_induk']] = Karyawan::updateOrCreate(
+                ['nomor_induk' => $row['nomor_induk']],
+                [
+                    'id_jabatan'    => $jabatanMap[$row['jabatan']]->id_jabatan,
+                    'nama_karyawan' => $row['nama_karyawan'],
+                    'alamat'        => $row['alamat'],
+                    'no_telepon'    => $row['no_telepon'],
+                    'tanggal_masuk' => $row['tanggal_masuk'],
+                ]
+            );
+        }
 
+        // 3. Akun Login
         User::updateOrCreate(
             ['username' => 'admin'],
-            ['id_karyawan' => null, 'password' => Hash::make('admin123'), 'role' => 'admin']
+            [
+                'id_karyawan' => null,
+                'password'    => Hash::make('admin123'),
+                'role'        => 'admin',
+            ]
         );
 
-        $users = [
-            [
-                'id_karyawan' => 1, // Tony Stark
-                'username'    => 'tony',
-                'password'    => Hash::make('password123'),
-                'role'        => 'karyawan',
-                'created_at'  => now(),
-                'updated_at'  => now(),
-            ],
-            [
-                'id_karyawan' => 2,
-                'username'    => 'karyawan2',
-                'password'    => Hash::make('password123'),
-                'role'        => 'karyawan',
-                'created_at'  => now(),
-                'updated_at'  => now(),
-            ],
-            [
-                'id_karyawan' => 3,
-                'username'    => 'karyawan3',
-                'password'    => Hash::make('password123'),
-                'role'        => 'karyawan',
-                'created_at'  => now(),
-                'updated_at'  => now(),
-            ],
+        $usersData = [
+            ['nomor_induk' => 'TMP-001', 'username' => 'tony',      'password' => 'password123'],
+            ['nomor_induk' => 'TMP-002', 'username' => 'karyawan2', 'password' => 'password123'],
+            ['nomor_induk' => 'TMP-003', 'username' => 'karyawan3', 'password' => 'password123'],
         ];
 
-        foreach ($jabatan as $row) {
-            Jabatan::updateOrCreate(['nama_jabatan' => $row['nama_jabatan']], $row);
-        }
-
-        foreach ($karyawan as $row) {
-            Karyawan::updateOrCreate(['nomor_induk' => $row['nomor_induk']], $row);
-        }
-
-        foreach ($users as $row) {
-            User::updateOrCreate(['username' => $row['username']], $row);
-        }
-
-        foreach ($penggajian as $row) {
-            Penggajian::updateOrCreate(
+        foreach ($usersData as $row) {
+            User::updateOrCreate(
+                ['username' => $row['username']],
                 [
-                    'id_karyawan'   => $row['id_karyawan'],
-                    'periode_bulan' => $row['periode_bulan'],
-                    'periode_tahun' => $row['periode_tahun'],
-                ],
-                $row
+                    'id_karyawan' => $karyawanMap[$row['nomor_induk']]->id_karyawan,
+                    'password'    => Hash::make($row['password']),
+                    'role'        => 'karyawan',
+                ]
             );
         }
     }

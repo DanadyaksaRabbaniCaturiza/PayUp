@@ -31,8 +31,8 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                @if (session('role') == 'admin')
-                    <div class="collapse navbar-collapse" id="adminNavbarContent">
+                <div class="collapse navbar-collapse" id="adminNavbarContent">
+                    @if (session('role') == 'admin')
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->is('admin', 'admin/*') ? 'active' : '' }}"
@@ -46,15 +46,10 @@
                                 <a class="nav-link {{ request()->is('karyawan', 'karyawan/*') ? 'active' : '' }}"
                                     href="{{ url('/karyawan') }}">Karyawan</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->is('penggajian', 'penggajian/*') ? 'active' : '' }}"
-                                    href="{{ url('/penggajian') }}">Penggajian</a>
-                            </li>
                         </ul>
-                @endif
-
+                    @endif
                     <div
-                        class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
+                        class="ms-auto d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
                         <form action="{{ url('/logout') }}" method="POST" class="m-0">
                             @csrf
                             <button type="submit" class="btn btn-logout w-100">
@@ -71,6 +66,27 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
     @yield('JS')
+
+    <!-- Membuat tidak reset scroll position -->
+    <script>
+        document.addEventListener('submit', (e) => {
+            const form = e.target;
+            // Simpan posisi scroll hanya untuk form aksi (bukan form filter GET)
+            if (form.method && form.method.toUpperCase() === 'POST') {
+                sessionStorage.setItem('scrollPos_' + location.pathname, window.scrollY);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const key = 'scrollPos_' + location.pathname;
+            const pos = sessionStorage.getItem(key);
+            if (pos !== null) {
+                window.scrollTo(0, parseInt(pos, 10));
+                sessionStorage.removeItem(key);
+            }
+        });
+    </script>
+
 </body>
 
 </html>

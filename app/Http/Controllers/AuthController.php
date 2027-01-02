@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Models\Jabatan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -59,15 +58,5 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/login');
-    }
-
-    public function dashboard()
-    {
-        if (!session('id_user') || session('role') !== 'admin') {
-            return redirect('/login');
-        }
-
-        $jabatanList = Jabatan::all();
-        return view('admin', compact('jabatanList'));
     }
 }

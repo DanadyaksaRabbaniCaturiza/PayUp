@@ -12,7 +12,7 @@
 /* Isi navbar tetap di tengah saat zoom out */
 .payup-navbar > .container-fluid {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1500px;
     margin: 0 auto;
     padding: 0;
 }

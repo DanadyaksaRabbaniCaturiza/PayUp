@@ -110,7 +110,7 @@ class KaryawanController extends Controller
     public function deleteKaryawan($id)
     {
         if (!session('id_user') || session('role') !== 'admin') {
-            abort(403, 'Hanya admin yang boleh menghapus karyawan.');
+            return back()->with('error', 'Hanya admin yang boleh menghapus karyawan.');
         }
 
         DB::transaction(function () use ($id) {
@@ -128,7 +128,7 @@ class KaryawanController extends Controller
         }
 
         if (session('role') !== 'admin' && (int) session('id_karyawan') !== (int) $id) {
-            abort(403, 'Tidak boleh mengedit akun orang lain.');
+            return redirect('/profile/' . session('id_karyawan'))->with('error', 'Tidak boleh mengedit akun orang lain.');
         }
 
         $data = $request->validate([
@@ -148,7 +148,7 @@ class KaryawanController extends Controller
 
         //Update tabel users
         $userData = ['username' => $data['username']];
-        
+
         if ($request->filled('password')) {
             $userData['password'] = Hash::make($data['password']);
         }
